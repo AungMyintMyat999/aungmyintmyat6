@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aung Myint Myat — Cyber Security, Network Security &amp; Computer Science</title>
+  <meta name="description" content="Personal portfolio of Aung Myint Myat (Edward), a Statistics &amp; Computer Science undergraduate focused on data-driven cybersecurity, network anomaly detection, and threat analysis.">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Aung Myint Myat — Cyber Security, Network Security &amp; Computer Science">
+  <meta property="og:description" content="Applying statistical methods and machine learning to cybersecurity, focusing on network anomaly detection, threat analysis, and practical security engineering.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aungmyintmyat.vercel.app">
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000' stroke='%231F1F24' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,system-ui,sans-serif' font-weight='700' font-size='26' fill='%23FFFFFF'%3EAM%3C/text%3E%3Ccircle cx='50' cy='16' r='4.5' fill='%2306B6D4'/%3E%3C/svg%3E">
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a class="brand" href="#about" aria-label="Aung Myint Myat — Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Aung Myint Myat</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#research">Research</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#education">Education</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="site-main">
+    <div class="container main-stack">
+      <!-- 1. Split Hero Bento Section -->
+      <section class="section hero-section" id="about" aria-labelledby="hero-heading">
+        <div class="bento-hero">
+          <article class="bento-card hero-primary">
+            <div class="status-pill" role="status">
+              <span class="status-dot" aria-hidden="true">●</span>
+              <span>OPEN TO CYBERSECURITY &amp; DATA INTERNSHIPS</span>
+            </div>
+
+            <h1 id="hero-heading" class="hero-title">Aung Myint Myat</h1>
+            <p class="hero-subtitle">Edward &middot; Cyber Security | Network Security &amp; Computer Science</p>
+            <p class="hero-bio">
+              I apply statistical methods and machine learning to cybersecurity, focusing on network anomaly detection, threat analysis, and practical security engineering.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#research">View Featured Thesis</a>
+              <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+            </div>
+          </article>
+
+          <aside class="bento-card hero-focus" aria-labelledby="focus-heading">
+            <div class="card-header-inline">
+              <h2 id="focus-heading" class="card-kicker">Current Focus</h2>
+              <span class="mono-tag">2026 &ndash; 2027</span>
+            </div>
+
+            <dl class="focus-list">
+              <div class="focus-item">
+                <dt class="focus-label">Location</dt>
+                <dd class="focus-value">Sivas, Türkiye</dd>
+              </div>
+              <div class="focus-item">
+                <dt class="focus-label">Degree</dt>
+                <dd class="focus-value">BSc Statistics &amp; Computer Science, Sivas Cumhuriyet Üniversitesi (Expected June 2027)</dd>
+              </div>
+              <div class="focus-item">
+                <dt class="focus-label">Thesis</dt>
+                <dd class="focus-value">Statistical Network Anomaly Detection (CIC-IDS2017)</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 2. Featured Graduation Thesis -->
+      <section class="section" id="research" aria-labelledby="research-heading">
+        <div class="section-header">
+          <h2 id="research-heading" class="section-title">Featured Research</h2>
+        </div>
+
+        <article class="bento-card thesis-card">
+          <div class="thesis-body">
+            <span class="accent-badge">UNDERGRADUATE THESIS &middot; 2026</span>
+            <h3 class="thesis-title">Statistical Network Anomaly Detection</h3>
+            <p class="thesis-description">
+              End-to-end intrusion detection pipeline on the CIC-IDS2017 enterprise network traffic dataset. Applied Z-score standardization, Principal Component Analysis (PCA), and class-weighted Logistic Regression to detect rare cyberattacks in heavily imbalanced traffic—boosting anomaly recall from 0% to 49% alongside an interactive telemetry workbench.
+            </p>
+
+            <ul class="tag-list" aria-label="Technologies and methods used">
+              <li class="tech-pill">CIC-IDS2017</li>
+              <li class="tech-pill">PCA &amp; Logistic Regression</li>
+              <li class="tech-pill">Python &amp; scikit-learn</li>
+            </ul>
+
+            <div class="card-footer-action">
+              <a
+                class="text-action-link"
+                href="https://github.com/AungMyintMyat999/Network_Anomaly_Detection_Thesis"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>View Repository on GitHub</span>
+                <span class="arrow-icon" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="thesis-metrics" aria-label="Verified thesis metrics">
+            <div class="metric-block">
+              <span class="metric-label">Anomaly Recall</span>
+              <span class="metric-value metric-value-accent">0% &rarr; 49%</span>
+              <span class="metric-note">Class-weighted Logistic Regression</span>
+            </div>
+            <div class="metric-block">
+              <span class="metric-label">Preprocessing</span>
+              <span class="metric-value">Z-Score + PCA</span>
+              <span class="metric-note">Standardization &amp; dimensionality reduction</span>
+            </div>
+            <div class="metric-block">
+              <span class="metric-label">Dataset</span>
+              <span class="metric-value">CIC-IDS2017</span>
+              <span class="metric-note">Imbalanced enterprise network traffic</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. Selected Projects -->
+      <section class="section" id="projects" aria-labelledby="projects-heading">
+        <div class="section-header">
+          <h2 id="projects-heading" class="section-title">Selected Projects</h2>
+        </div>
+
+        <div class="bento-grid-3">
+          <article class="bento-card project-card">
+            <div class="project-top">
+              <span class="metric-pill">89.6% ACCURACY</span>
+              <h3 class="project-title">PhishGuard — Real-Time Lexical URL Threat Scanner</h3>
+              <p class="project-description">
+                Full-stack Flask web application powered by a Random Forest classifier (89.6% accuracy). Extracts 7 lexical URL threat signals in real time to score phishing probability without visiting malicious hosts.
+              </p>
+            </div>
+
+            <div class="project-bottom">
+              <ul class="tag-list" aria-label="Project technologies">
+                <li class="tech-pill">Flask</li>
+                <li class="tech-pill">Random Forest</li>
+                <li class="tech-pill">7 Lexical Signals</li>
+              </ul>
+              <a
+                class="text-action-link"
+                href="https://github.com/AungMyintMyat999/Phishing_Scanner_WebApp"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>GitHub Repository</span>
+                <span class="arrow-icon" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="bento-card project-card">
+            <div class="project-top">
+              <span class="metric-pill">0.874 ROC-AUC</span>
+              <h3 class="project-title">Phishing URL Detection — Statistical &amp; ML Study</h3>
+              <p class="project-description">
+                Comparative classification study across 10,000 URLs evaluating feature odds ratios, confusion matrices, and ROC curves (0.874 ROC-AUC).
+              </p>
+            </div>
+
+            <div class="project-bottom">
+              <ul class="tag-list" aria-label="Project methods">
+                <li class="tech-pill">10,000 URLs</li>
+                <li class="tech-pill">Odds Ratios</li>
+                <li class="tech-pill">ROC Curves</li>
+              </ul>
+              <a
+                class="text-action-link"
+                href="https://github.com/AungMyintMyat999/Phishing_URL_Detection"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>GitHub Repository</span>
+                <span class="arrow-icon" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="bento-card project-card">
+            <div class="project-top">
+              <span class="metric-pill">R&sup2; = 0.829</span>
+              <h3 class="project-title">Student Academic Performance Modeling</h3>
+              <p class="project-description">
+                Statistical inference pipeline applying normality audits, Mann-Whitney U and Kruskal-Wallis non-parametric tests, Spearman rank correlation, and OLS multiple regression (R&sup2; = 0.829) with VIF diagnostics.
+              </p>
+            </div>
+
+            <div class="project-bottom">
+              <ul class="tag-list" aria-label="Project methods">
+                <li class="tech-pill">Non-Parametric Tests</li>
+                <li class="tech-pill">Spearman</li>
+                <li class="tech-pill">OLS &amp; VIF</li>
+              </ul>
+              <a
+                class="text-action-link"
+                href="https://github.com/AungMyintMyat999/Student_Exam_Performance_Analysis"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>GitHub Repository</span>
+                <span class="arrow-icon" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Education & Certifications -->
+      <section class="section" id="education" aria-labelledby="education-heading">
+        <div class="section-header">
+          <h2 id="education-heading" class="section-title">Education &amp; Certifications</h2>
+        </div>
+
+        <div class="bento-education">
+          <article class="bento-card edu-card edu-card-wide">
+            <div class="edu-meta-row">
+              <span class="edu-org">Sivas Cumhuriyet Üniversitesi &middot; Türkiye</span>
+              <span class="mono-tag">2023 &ndash; 2027 Expected</span>
+            </div>
+            <h3 class="edu-title">BSc in Statistics &amp; Computer Science</h3>
+            <p class="edu-description">
+              Mathematical statistics, probability theory, multivariate statistical distributions, algorithms, databases, and artificial intelligence.
+            </p>
+          </article>
+
+          <article class="bento-card edu-card">
+            <div class="edu-meta-row">
+              <span class="edu-org">Cybersecurity, Endpoint Security &amp; Networking</span>
+              <span class="mono-tag">2025 &ndash; 2026</span>
+            </div>
+            <h3 class="edu-title">Cisco Networking Academy Certifications</h3>
+            <p class="edu-description">
+              Network defense, endpoint protection, threat mitigation, and TCP/IP fundamentals.
+            </p>
+          </article>
+
+          <article class="bento-card edu-card">
+            <div class="edu-meta-row">
+              <span class="edu-org">TryHackMe &amp; Home Lab</span>
+              <span class="mono-tag">AungMyintMyat4</span>
+            </div>
+            <h3 class="edu-title">Practical Security Labs</h3>
+            <p class="edu-description">
+              Penetration testing methodology, network reconnaissance, web vulnerability analysis (Burp Suite), and Linux security fundamentals.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Technical Skills -->
+      <section class="section" id="skills" aria-labelledby="skills-heading">
+        <div class="section-header">
+          <h2 id="skills-heading" class="section-title">Technical Skills</h2>
+        </div>
+
+        <div class="bento-grid-3">
+          <article class="bento-card skill-card">
+            <h3 class="skill-category">Security &amp; Network Analysis</h3>
+            <ul class="skill-list">
+              <li class="skill-item">Kali Linux</li>
+              <li class="skill-item">Burp Suite</li>
+              <li class="skill-item">Network Reconnaissance</li>
+              <li class="skill-item">Anomaly Detection</li>
+              <li class="skill-item">Lexical Phishing Analysis</li>
+              <li class="skill-item">OSINT</li>
+            </ul>
+          </article>
+
+          <article class="bento-card skill-card">
+            <h3 class="skill-category">Statistics &amp; Machine Learning</h3>
+            <ul class="skill-list">
+              <li class="skill-item">Python (scikit-learn, pandas, NumPy, statsmodels)</li>
+              <li class="skill-item">R</li>
+              <li class="skill-item">IBM SPSS</li>
+              <li class="skill-item">Hypothesis Testing</li>
+              <li class="skill-item">PCA</li>
+            </ul>
+          </article>
+
+          <article class="bento-card skill-card">
+            <h3 class="skill-category">Software &amp; Data Engineering</h3>
+            <ul class="skill-list">
+              <li class="skill-item">Flask</li>
+              <li class="skill-item">SQL (MS SQL / Oracle)</li>
+              <li class="skill-item">C#</li>
+              <li class="skill-item">HTML/CSS</li>
+              <li class="skill-item">Git &amp; GitHub</li>
+              <li class="skill-item">Docker</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. About & Contact -->
+      <section class="section" id="contact" aria-labelledby="contact-heading">
+        <div class="section-header">
+          <h2 id="contact-heading" class="section-title">About &amp; Contact</h2>
+        </div>
+
+        <article class="bento-card contact-card">
+          <div class="contact-media">
+            <figure class="portrait-figure">
+              <div class="portrait-frame">
+                <img
+                  src="me.jpg"
+                  alt="Portrait of Aung Myint Myat outdoors in front of historic Ottoman mosque architecture in Türkiye"
+                  width="1132"
+                  height="1182"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <figcaption class="location-tag">
+                <svg class="location-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 1.5C5.23858 1.5 3 3.73858 3 6.5C3 10.25 8 14.5 8 14.5C8 14.5 13 10.25 13 6.5C13 3.73858 10.7614 1.5 8 1.5Z" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="8" cy="6.5" r="1.75" stroke="currentColor" stroke-width="1.35"/>
+                </svg>
+                <span>Sivas, Türkiye</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="contact-content">
+            <span class="mono-tag">ABOUT &amp; AVAILABILITY</span>
+            <h3 class="contact-heading">Bridging Statistical Rigor &amp; Practical Security</h3>
+            <p class="contact-bio">
+              Fourth-year Statistics &amp; Computer Science undergraduate focused on data-driven cybersecurity. Bridging statistical inference and machine learning with practical threat detection, vulnerability assessment, and network defense.
+            </p>
+
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="mailto:edwardharrison373@gmail.com">
+                <span>Email Me</span>
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://www.linkedin.com/in/aung-myint-myat-909121244/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>LinkedIn</span>
+                <span class="external-mark" aria-hidden="true">&#8599;</span>
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/AungMyintMyat999"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>GitHub</span>
+                <span class="external-mark" aria-hidden="true">&#8599;</span>
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://tryhackme.com/p/AungMyintMyat4"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>TryHackMe</span>
+                <span class="external-mark" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Aung Myint Myat. All rights reserved.</p>
+      <a class="footer-top-link" href="#about">Back to top &uarr;</a>
+    </div>
+  </footer>
+</body>
+</html>
