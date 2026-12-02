@@ -753,16 +753,16 @@ figure {
 }
 
 /* ==========================================================================
-   6. About & Contact (2-Column Bento Card)
+   4. About Section (Middle 2-Column Bento Card)
    ========================================================================== */
-.contact-card {
+.about-card {
   display: grid;
   grid-template-columns: 1fr;
   gap: 24px;
   align-items: center;
 }
 
-.contact-media {
+.about-media {
   width: 100%;
   max-width: 340px;
   margin-inline: auto;
@@ -811,26 +811,57 @@ figure {
   flex-shrink: 0;
 }
 
-.contact-content {
+.about-content {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 14px;
 }
 
-.contact-heading {
+.about-heading {
   color: var(--text-primary);
-  font-size: clamp(1.3rem, 2.8vw, 1.65rem);
+  font-size: clamp(1.3rem, 2.8vw, 1.7rem);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.25;
 }
 
-.contact-bio {
+.about-bio {
   color: var(--text-secondary);
-  font-size: 0.975rem;
-  line-height: 1.7;
-  max-width: 58ch;
+  font-size: 1rem;
+  line-height: 1.75;
+  max-width: 60ch;
+}
+
+/* ==========================================================================
+   7. Dedicated Contact Section
+   ========================================================================== */
+.contact-cta-card {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.contact-cta-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.contact-heading {
+  color: var(--text-primary);
+  font-size: clamp(1.25rem, 2.6vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.contact-description {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  max-width: 56ch;
 }
 
 .contact-actions {
@@ -838,7 +869,6 @@ figure {
   flex-wrap: wrap;
   gap: 10px;
   width: 100%;
-  padding-top: 8px;
 }
 
 /* ==========================================================================
@@ -931,12 +961,12 @@ figure {
     grid-column: 1 / -1;
   }
 
-  .contact-card {
-    grid-template-columns: 280px 1fr;
+  .about-card {
+    grid-template-columns: 260px 1fr;
     gap: 32px;
   }
 
-  .contact-media {
+  .about-media {
     max-width: none;
     margin-inline: 0;
   }
@@ -979,10 +1009,24 @@ figure {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .contact-card {
-    grid-template-columns: 310px 1fr;
+  .about-card {
+    grid-template-columns: 290px 1fr;
     gap: 40px;
     padding: 34px;
+  }
+
+  .contact-cta-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 34px;
+  }
+
+  .contact-actions {
+    width: auto;
+    justify-content: flex-end;
+    flex-shrink: 0;
   }
 }
 

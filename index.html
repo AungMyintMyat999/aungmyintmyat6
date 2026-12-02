@@ -29,7 +29,7 @@
 
   <header class="site-header" id="top">
     <div class="container nav-container">
-      <a class="brand" href="#about" aria-label="Aung Myint Myat — Home">
+      <a class="brand" href="#hero" aria-label="Aung Myint Myat — Home">
         <span class="brand-dot" aria-hidden="true"></span>
         <span>Aung Myint Myat</span>
       </a>
@@ -49,9 +49,9 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
         <ul class="nav-list">
-          <li><a class="nav-link" href="#about">About</a></li>
           <li><a class="nav-link" href="#research">Research</a></li>
           <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
           <li><a class="nav-link" href="#education">Education</a></li>
           <li><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
@@ -62,7 +62,7 @@
   <main id="main-content" class="site-main">
     <div class="container main-stack">
       <!-- 1. Split Hero Bento Section -->
-      <section class="section hero-section" id="about" aria-labelledby="hero-heading">
+      <section class="section hero-section" id="hero" aria-labelledby="hero-heading">
         <div class="bento-hero">
           <article class="bento-card hero-primary">
             <div class="status-pill" role="status">
@@ -249,7 +249,45 @@
         </div>
       </section>
 
-      <!-- 4. Education & Certifications -->
+      <!-- 4. About Section (Middle Layout with Portrait) -->
+      <section class="section" id="about" aria-labelledby="about-heading">
+        <div class="section-header">
+          <h2 id="about-heading" class="section-title">About</h2>
+        </div>
+
+        <article class="bento-card about-card">
+          <div class="about-media">
+            <figure class="portrait-figure">
+              <div class="portrait-frame">
+                <img
+                  src="me.jpg"
+                  alt="Portrait of Aung Myint Myat outdoors in front of historic Ottoman mosque architecture in Türkiye"
+                  width="1132"
+                  height="1182"
+                  decoding="async"
+                >
+              </div>
+              <figcaption class="location-tag">
+                <svg class="location-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 1.5C5.23858 1.5 3 3.73858 3 6.5C3 10.25 8 14.5 8 14.5C8 14.5 13 10.25 13 6.5C13 3.73858 10.7614 1.5 8 1.5Z" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="8" cy="6.5" r="1.75" stroke="currentColor" stroke-width="1.35"/>
+                </svg>
+                <span>Sivas, Türkiye</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="about-content">
+            <span class="mono-tag">BACKGROUND &amp; FOCUS</span>
+            <h3 class="about-heading">Bridging Statistical Rigor &amp; Practical Security</h3>
+            <p class="about-bio">
+              Fourth-year Statistics &amp; Computer Science undergraduate focused on data-driven cybersecurity. Bridging statistical inference and machine learning with practical threat detection, vulnerability assessment, and network defense.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- 5. Education & Certifications -->
       <section class="section" id="education" aria-labelledby="education-heading">
         <div class="section-header">
           <h2 id="education-heading" class="section-title">Education &amp; Certifications</h2>
@@ -291,7 +329,7 @@
         </div>
       </section>
 
-      <!-- 5. Technical Skills -->
+      <!-- 6. Technical Skills -->
       <section class="section" id="skills" aria-labelledby="skills-heading">
         <div class="section-header">
           <h2 id="skills-heading" class="section-title">Technical Skills</h2>
@@ -335,74 +373,52 @@
         </div>
       </section>
 
-      <!-- 6. About & Contact -->
+      <!-- 7. Dedicated Contact Section -->
       <section class="section" id="contact" aria-labelledby="contact-heading">
         <div class="section-header">
-          <h2 id="contact-heading" class="section-title">About &amp; Contact</h2>
+          <h2 id="contact-heading" class="section-title">Contact</h2>
         </div>
 
-        <article class="bento-card contact-card">
-          <div class="contact-media">
-            <figure class="portrait-figure">
-              <div class="portrait-frame">
-                <img
-                  src="me.jpg"
-                  alt="Portrait of Aung Myint Myat outdoors in front of historic Ottoman mosque architecture in Türkiye"
-                  width="1132"
-                  height="1182"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </div>
-              <figcaption class="location-tag">
-                <svg class="location-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M8 1.5C5.23858 1.5 3 3.73858 3 6.5C3 10.25 8 14.5 8 14.5C8 14.5 13 10.25 13 6.5C13 3.73858 10.7614 1.5 8 1.5Z" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="8" cy="6.5" r="1.75" stroke="currentColor" stroke-width="1.35"/>
-                </svg>
-                <span>Sivas, Türkiye</span>
-              </figcaption>
-            </figure>
+        <article class="bento-card contact-cta-card">
+          <div class="contact-cta-copy">
+            <span class="mono-tag">CONNECT &amp; INQUIRIES</span>
+            <h3 class="contact-heading">Open to Cybersecurity &amp; Data Internships</h3>
+            <p class="contact-description">
+              Reach out directly via email or connect on LinkedIn, GitHub, and TryHackMe.
+            </p>
           </div>
 
-          <div class="contact-content">
-            <span class="mono-tag">ABOUT &amp; AVAILABILITY</span>
-            <h3 class="contact-heading">Bridging Statistical Rigor &amp; Practical Security</h3>
-            <p class="contact-bio">
-              Fourth-year Statistics &amp; Computer Science undergraduate focused on data-driven cybersecurity. Bridging statistical inference and machine learning with practical threat detection, vulnerability assessment, and network defense.
-            </p>
-
-            <div class="contact-actions">
-              <a class="btn btn-primary" href="mailto:edwardharrison373@gmail.com">
-                <span>Email Me</span>
-              </a>
-              <a
-                class="btn btn-secondary"
-                href="https://www.linkedin.com/in/aung-myint-myat-909121244/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>LinkedIn</span>
-                <span class="external-mark" aria-hidden="true">&#8599;</span>
-              </a>
-              <a
-                class="btn btn-secondary"
-                href="https://github.com/AungMyintMyat999"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>GitHub</span>
-                <span class="external-mark" aria-hidden="true">&#8599;</span>
-              </a>
-              <a
-                class="btn btn-secondary"
-                href="https://tryhackme.com/p/AungMyintMyat4"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>TryHackMe</span>
-                <span class="external-mark" aria-hidden="true">&#8599;</span>
-              </a>
-            </div>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:edwardharrison373@gmail.com">
+              <span>Email Me</span>
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://www.linkedin.com/in/aung-myint-myat-909121244/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>LinkedIn</span>
+              <span class="external-mark" aria-hidden="true">&#8599;</span>
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/AungMyintMyat999"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>GitHub</span>
+              <span class="external-mark" aria-hidden="true">&#8599;</span>
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://tryhackme.com/p/AungMyintMyat4"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>TryHackMe</span>
+              <span class="external-mark" aria-hidden="true">&#8599;</span>
+            </a>
           </div>
         </article>
       </section>
@@ -412,7 +428,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-copy">&copy; 2026 Aung Myint Myat. All rights reserved.</p>
-      <a class="footer-top-link" href="#about">Back to top &uarr;</a>
+      <a class="footer-top-link" href="#hero">Back to top &uarr;</a>
     </div>
   </footer>
 </body>
