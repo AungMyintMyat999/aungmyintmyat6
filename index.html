@@ -109,22 +109,27 @@
       <div class="container">
         <div class="hero-grid">
           <div class="hero-content">
-            <div class="hero-status" role="status">
+            <div class="hero-status scramble-trigger" role="status" tabindex="0">
+              <span class="status-pulse-dot" aria-hidden="true"></span>
               <span class="status-arrow" aria-hidden="true">&rarr;</span>
-              <span data-i18n="hero.status">Open to Cybersecurity &amp; AI Engineering roles</span>
+              <span class="scramble-host" data-scramble="true" data-i18n="hero.status">Open to Cybersecurity &amp; AI Engineering roles</span>
             </div>
 
             <h1 id="hero-heading" class="hero-headline">
               <span class="reveal-mask">
                 <span class="reveal-line hero-line-primary" data-i18n="hero.titleLine1">Aung Myint Myat</span>
               </span>
-              <span class="reveal-mask">
-                <span class="reveal-line hero-line-accent" data-i18n="hero.titleLine2">Security &amp; ML.</span>
+              <span class="reveal-mask hero-rotator-mask">
+                <span class="reveal-line hero-line-accent hero-rotator" id="hero-rotator">
+                  <span class="sr-only" id="hero-rotator-sr" data-i18n="hero.titleLine2">Security &amp; ML.</span>
+                  <span class="hero-rotator-text" id="hero-rotator-text" aria-hidden="true">Security &amp; ML.</span>
+                  <span class="terminal-cursor" aria-hidden="true"></span>
+                </span>
               </span>
             </h1>
 
-            <p class="hero-role" data-i18n="hero.subtitle">
-              Edward &middot; Cyber Security | Network Security &amp; Computer Science
+            <p class="hero-role scramble-trigger" tabindex="0">
+              <span class="scramble-host" data-scramble="true" data-i18n="hero.subtitle">Edward &middot; Cyber Security | Network Security &amp; Computer Science</span>
             </p>
 
             <p class="hero-bio" data-i18n="hero.bio">
@@ -132,20 +137,20 @@
             </p>
 
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#research">
-                <span data-i18n="hero.ctaResearch">VIEW RESEARCH</span>
+              <a class="btn btn-primary scramble-trigger" href="#research">
+                <span class="scramble-host" data-scramble="true" data-i18n="hero.ctaResearch">VIEW RESEARCH</span>
                 <span class="btn-arrow" aria-hidden="true">&rarr;</span>
               </a>
-              <a class="btn btn-outline" href="#contact" data-i18n="hero.ctaContact">
-                GET IN TOUCH
+              <a class="btn btn-outline scramble-trigger" href="#contact">
+                <span class="scramble-host" data-scramble="true" data-i18n="hero.ctaContact">GET IN TOUCH</span>
               </a>
               <a
-                class="btn btn-outline"
+                class="btn btn-outline scramble-trigger"
                 href="https://github.com/AungMyintMyat999"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span data-i18n="hero.ctaGithub">GITHUB</span>
+                <span class="scramble-host" data-scramble="true" data-i18n="hero.ctaGithub">GITHUB</span>
                 <span class="btn-ext" aria-hidden="true">&#8599;</span>
               </a>
             </div>
@@ -194,9 +199,47 @@
       </div>
     </section>
 
-    <div class="container">
-      <div class="hairline-divider hairline-draw" aria-hidden="true"></div>
-    </div>
+    <!-- INFINITE KINETIC MARQUEE TICKER BAND -->
+    <section
+      class="marquee-band"
+      id="marquee-band"
+      tabindex="0"
+      aria-label="Core cybersecurity and machine learning specializations"
+      data-i18n-aria="marquee.aria"
+    >
+      <div class="marquee-viewport">
+        <div class="marquee-track" id="marquee-track">
+          <div class="marquee-group" data-marquee-group="primary">
+            <span class="marquee-item">STATISTICAL ANOMALY DETECTION</span>
+            <span class="marquee-sep" aria-hidden="true">&#9670;</span>
+            <span class="marquee-item">CIC-IDS2017</span>
+            <span class="marquee-sep" aria-hidden="true">&#9670;</span>
+            <span class="marquee-item">MACHINE LEARNING &amp; PYTORCH</span>
+            <span class="marquee-sep" aria-hidden="true">&#9670;</span>
+            <span class="marquee-item">PENETRATION TESTING</span>
+            <span class="marquee-sep" aria-hidden="true">&#9670;</span>
+            <span class="marquee-item">PHISHGUARD</span>
+            <span class="marquee-sep" aria-hidden="true">&#9670;</span>
+            <span class="marquee-item">SİVAS, TÜRKİYE</span>
+            <span class="marquee-sep" aria-hidden="true">&#9670;</span>
+          </div>
+          <div class="marquee-group" data-marquee-group="clone" aria-hidden="true">
+            <span class="marquee-item">STATISTICAL ANOMALY DETECTION</span>
+            <span class="marquee-sep" aria-hidden="true">&#9670;</span>
+            <span class="marquee-item">CIC-IDS2017</span>
+            <span class="marquee-sep" aria-hidden="true">&#9670;</span>
+            <span class="marquee-item">MACHINE LEARNING &amp; PYTORCH</span>
+            <span class="marquee-sep" aria-hidden="true">&#9670;</span>
+            <span class="marquee-item">PENETRATION TESTING</span>
+            <span class="marquee-sep" aria-hidden="true">&#9670;</span>
+            <span class="marquee-item">PHISHGUARD</span>
+            <span class="marquee-sep" aria-hidden="true">&#9670;</span>
+            <span class="marquee-item">SİVAS, TÜRKİYE</span>
+            <span class="marquee-sep" aria-hidden="true">&#9670;</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- § 01 — RESEARCH -->
     <section class="editorial-section" id="research" aria-labelledby="research-heading">
@@ -627,8 +670,8 @@
           </div>
 
           <div class="contact-actions">
-            <a class="btn btn-primary" href="mailto:edwardharrison373@gmail.com">
-              <span data-i18n="contact.email">EMAIL ME</span>
+            <a class="btn btn-primary scramble-trigger" href="mailto:edwardharrison373@gmail.com">
+              <span class="scramble-host" data-scramble="true" data-i18n="contact.email">EMAIL ME</span>
               <span class="btn-arrow" aria-hidden="true">&rarr;</span>
             </a>
             <a

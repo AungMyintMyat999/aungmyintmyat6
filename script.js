@@ -124,6 +124,7 @@
       'quick.top': 'Back to Top',
       'quick.email': 'Email Me',
       'quick.fabAria': 'Quick actions and scroll to top',
+      'marquee.aria': 'Core cybersecurity and machine learning specializations',
     },
     tr: {
       metaTitle: 'Aung Myint Myat — Siber Güvenlik, Ağ Güvenliği ve Bilgisayar Bilimleri',
@@ -247,7 +248,32 @@
       'quick.top': 'Yukarı Çık',
       'quick.email': 'E-posta Gönder',
       'quick.fabAria': 'Hızlı erişim ve yukarı çık',
+      'marquee.aria': 'Temel siber güvenlik ve makine öğrenmesi uzmanlık alanları',
     },
+  };
+
+  const rotatingHeroPhrases = {
+    en: ['Security & ML.', 'AI Engineering.', 'Threat Detection.', 'Cyber Defense.'],
+    tr: ['Güvenlik ve ML.', 'AI Mühendisliği.', 'Tehdit Tespiti.', 'Siber Savunma.'],
+  };
+
+  const marqueeKeywords = {
+    en: [
+      'STATISTICAL ANOMALY DETECTION',
+      'CIC-IDS2017',
+      'MACHINE LEARNING & PYTORCH',
+      'PENETRATION TESTING',
+      'PHISHGUARD',
+      'SİVAS, TÜRKİYE',
+    ],
+    tr: [
+      'İSTATİSTİKSEL ANOMALİ TESPİTİ',
+      'CIC-IDS2017',
+      'MAKİNE ÖĞRENMESİ',
+      'SIZMA TESTİ',
+      'PHISHGUARD',
+      'SİVAS, TÜRKİYE',
+    ],
   };
 
   let currentLang = 'en';
@@ -263,6 +289,304 @@
 
   const desktopMedia = window.matchMedia('(min-width: 1024px)');
   const reducedMotionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ==========================================================================
+     0. Accessible Cyber Text Scramble Utility & Live Kinetic State
+     ========================================================================== */
+  const SCRAMBLE_CHARS = '01#/_X';
+  const scrambleHostMap = new WeakMap();
+  const activeScrambles = new Set();
+
+  function prepareScrambleHost(el) {
+    if (!el) return null;
+    const existing = scrambleHostMap.get(el);
+    if (existing) return existing;
+
+    const initialText = el.textContent || '';
+    const srSpan = document.createElement('span');
+    srSpan.className = 'sr-only';
+    srSpan.textContent = initialText;
+
+    const visualSpan = document.createElement('span');
+    visualSpan.className = 'scramble-visual';
+    visualSpan.setAttribute('aria-hidden', 'true');
+    visualSpan.textContent = initialText;
+
+    el.textContent = '';
+    el.appendChild(srSpan);
+    el.appendChild(visualSpan);
+
+    const state = {
+      el,
+      srSpan,
+      visualSpan,
+      targetText: initialText,
+      rafId: 0,
+      lastTriggeredAt: 0,
+    };
+    scrambleHostMap.set(el, state);
+    return state;
+  }
+
+  function cancelScramble(state) {
+    if (!state) return;
+    if (state.rafId) {
+      window.cancelAnimationFrame(state.rafId);
+      state.rafId = 0;
+    }
+    activeScrambles.delete(state);
+    state.visualSpan.textContent = state.targetText;
+  }
+
+  function setAccessibleText(el, text) {
+    const state = scrambleHostMap.get(el);
+    if (state) {
+      state.targetText = text;
+      state.srSpan.textContent = text;
+      cancelScramble(state);
+      return;
+    }
+    el.textContent = text;
+  }
+
+  function runScramble(el, duration = 350, force = false) {
+    const state = prepareScrambleHost(el);
+    if (!state) return;
+
+    const now = window.performance ? window.performance.now() : Date.now();
+    if (!force && now - state.lastTriggeredAt < 240) return;
+    state.lastTriggeredAt = now;
+
+    cancelScramble(state);
+
+    const target = state.targetText;
+    if (!target || reducedMotionMedia.matches || document.hidden) {
+      state.visualSpan.textContent = target;
+      return;
+    }
+
+    const chars = Array.from(target);
+    const total = chars.length;
+    const startTime = now;
+    let lastTick = 0;
+
+    activeScrambles.add(state);
+
+    function step(timestamp) {
+      if (document.hidden || reducedMotionMedia.matches) {
+        cancelScramble(state);
+        return;
+      }
+
+      const elapsed = timestamp - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+
+      if (progress >= 1) {
+        cancelScramble(state);
+        return;
+      }
+
+      if (timestamp - lastTick >= 34) {
+        lastTick = timestamp;
+        const lockedCount = Math.floor(progress * total);
+        let output = '';
+
+        for (let i = 0; i < total; i += 1) {
+          const ch = chars[i];
+          if (i < lockedCount || /\s|[—–·|§.,:]/.test(ch)) {
+            output += ch;
+          } else {
+            const randIdx = Math.floor(Math.random() * SCRAMBLE_CHARS.length);
+            output += SCRAMBLE_CHARS[randIdx];
+          }
+        }
+
+        state.visualSpan.textContent = output;
+      }
+
+      state.rafId = window.requestAnimationFrame(step);
+    }
+
+    state.rafId = window.requestAnimationFrame(step);
+  }
+
+  /* ==========================================================================
+     0B. Infinite Marquee Ticker EN/TR Sync
+     ========================================================================== */
+  const marqueePrimary = document.querySelector('[data-marquee-group="primary"]');
+  const marqueeClone = document.querySelector('[data-marquee-group="clone"]');
+
+  function buildMarqueeFragment(items) {
+    const frag = document.createDocumentFragment();
+    items.forEach((phrase) => {
+      const textSpan = document.createElement('span');
+      textSpan.className = 'marquee-item';
+      textSpan.textContent = phrase;
+
+      const sepSpan = document.createElement('span');
+      sepSpan.className = 'marquee-sep';
+      sepSpan.setAttribute('aria-hidden', 'true');
+      sepSpan.textContent = '◆';
+
+      frag.appendChild(textSpan);
+      frag.appendChild(sepSpan);
+    });
+    return frag;
+  }
+
+  function updateMarqueeLanguage(lang) {
+    const items = marqueeKeywords[lang] || marqueeKeywords.en;
+    if (marqueePrimary) {
+      marqueePrimary.textContent = '';
+      marqueePrimary.appendChild(buildMarqueeFragment(items));
+    }
+    if (marqueeClone) {
+      marqueeClone.textContent = '';
+      marqueeClone.appendChild(buildMarqueeFragment(items));
+    }
+  }
+
+  /* ==========================================================================
+     0C. Live Rotating & Morphing Hero Keyword Cycler (3s interval, EN/TR)
+     ========================================================================== */
+  const heroRotator = document.getElementById('hero-rotator');
+  const heroRotatorSr = document.getElementById('hero-rotator-sr');
+  const heroRotatorText = document.getElementById('hero-rotator-text');
+
+  let heroPhraseIndex = 0;
+  let heroCycleTimer = 0;
+  let heroSwapTimer = 0;
+  let heroScrambleRaf = 0;
+
+  function cancelHeroRotatorMotion() {
+    if (heroCycleTimer) {
+      window.clearTimeout(heroCycleTimer);
+      heroCycleTimer = 0;
+    }
+    if (heroSwapTimer) {
+      window.clearTimeout(heroSwapTimer);
+      heroSwapTimer = 0;
+    }
+    if (heroScrambleRaf) {
+      window.cancelAnimationFrame(heroScrambleRaf);
+      heroScrambleRaf = 0;
+    }
+  }
+
+  function scrambleRotatorDisplay(targetText, duration = 340) {
+    if (!heroRotatorText) return;
+    if (heroScrambleRaf) {
+      window.cancelAnimationFrame(heroScrambleRaf);
+      heroScrambleRaf = 0;
+    }
+
+    if (reducedMotionMedia.matches || document.hidden) {
+      heroRotatorText.textContent = targetText;
+      return;
+    }
+
+    const chars = Array.from(targetText);
+    const total = chars.length;
+    const startTime = window.performance ? window.performance.now() : Date.now();
+    let lastTick = 0;
+
+    function frame(timestamp) {
+      if (document.hidden || reducedMotionMedia.matches) {
+        heroRotatorText.textContent = targetText;
+        heroScrambleRaf = 0;
+        return;
+      }
+
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      if (progress >= 1) {
+        heroRotatorText.textContent = targetText;
+        heroScrambleRaf = 0;
+        return;
+      }
+
+      if (timestamp - lastTick >= 32) {
+        lastTick = timestamp;
+        const locked = Math.floor(progress * total);
+        let out = '';
+        for (let i = 0; i < total; i += 1) {
+          const ch = chars[i];
+          if (i < locked || /\s|[.&]/.test(ch)) {
+            out += ch;
+          } else {
+            out += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+          }
+        }
+        heroRotatorText.textContent = out;
+      }
+
+      heroScrambleRaf = window.requestAnimationFrame(frame);
+    }
+
+    heroScrambleRaf = window.requestAnimationFrame(frame);
+  }
+
+  function resetHeroRotatorVisual(phrase) {
+    if (heroRotatorSr) {
+      heroRotatorSr.textContent = phrase;
+    }
+    if (heroRotatorText) {
+      heroRotatorText.textContent = phrase;
+    }
+    if (heroRotator) {
+      heroRotator.classList.remove('is-slide-out', 'is-slide-ready', 'is-slide-in');
+    }
+  }
+
+  function scheduleNextHeroPhrase() {
+    if (!heroRotator || !heroRotatorText) return;
+    if (reducedMotionMedia.matches || document.hidden) return;
+
+    if (heroCycleTimer) {
+      window.clearTimeout(heroCycleTimer);
+    }
+
+    heroCycleTimer = window.setTimeout(() => {
+      if (document.hidden || reducedMotionMedia.matches) return;
+
+      const list = rotatingHeroPhrases[currentLang] || rotatingHeroPhrases.en;
+      const nextIndex = (heroPhraseIndex + 1) % list.length;
+      const nextPhrase = list[nextIndex];
+
+      heroRotator.classList.remove('is-slide-in', 'is-slide-ready');
+      heroRotator.classList.add('is-slide-out');
+
+      heroSwapTimer = window.setTimeout(() => {
+        if (document.hidden || reducedMotionMedia.matches) return;
+
+        heroPhraseIndex = nextIndex;
+        if (heroRotatorSr) {
+          heroRotatorSr.textContent = nextPhrase;
+        }
+        heroRotatorText.textContent = nextPhrase;
+
+        heroRotator.classList.remove('is-slide-out');
+        heroRotator.classList.add('is-slide-ready');
+
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            if (!heroRotator) return;
+            heroRotator.classList.remove('is-slide-ready');
+            heroRotator.classList.add('is-slide-in');
+            scrambleRotatorDisplay(nextPhrase, 340);
+            scheduleNextHeroPhrase();
+          });
+        });
+      }, 280);
+    }, 3000);
+  }
+
+  function syncHeroRotatorLanguage(lang) {
+    const list = rotatingHeroPhrases[lang] || rotatingHeroPhrases.en;
+    heroPhraseIndex = heroPhraseIndex % list.length;
+    cancelHeroRotatorMotion();
+    resetHeroRotatorVisual(list[heroPhraseIndex]);
+    scheduleNextHeroPhrase();
+  }
 
   /* ==========================================================================
      1. Top Scroll Progress Bar (Native, zero-dependency, rAF-throttled)
@@ -306,9 +630,12 @@
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
-        el.textContent = dict[key];
+        setAccessibleText(el, dict[key]);
       }
     });
+
+    updateMarqueeLanguage(currentLang);
+    syncHeroRotatorLanguage(currentLang);
 
     document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
       const key = el.getAttribute('data-i18n-aria');
@@ -361,10 +688,6 @@
       }
     });
   });
-
-  if (initialLang !== 'en') {
-    applyLanguage(initialLang, false);
-  }
 
   /* ==========================================================================
      3. Full-Screen Mobile Navigation Overlay
@@ -724,5 +1047,86 @@
     }
   }
 
+  /* ==========================================================================
+     7. Live Kinetic Initialization, Scramble Triggers & Tab Visibility Pause
+     ========================================================================== */
+  function initKineticMicroInteractions() {
+    // Prepare accessible scramble hosts (sr-only + aria-hidden visual span)
+    document.querySelectorAll('[data-scramble="true"]').forEach((host) => {
+      prepareScrambleHost(host);
+    });
+
+    // Hover & keyboard focus scramble on Hero status, Hero role, and CTA buttons
+    document.querySelectorAll('.scramble-trigger').forEach((trigger) => {
+      const host = trigger.querySelector('[data-scramble="true"]');
+      if (!host) return;
+
+      trigger.addEventListener('mouseenter', () => {
+        runScramble(host, 350);
+      });
+
+      trigger.addEventListener('focus', () => {
+        runScramble(host, 350);
+      });
+    });
+
+    // Viewport-entry cyber decryption scramble on section eyebrows
+    const eyebrows = Array.from(document.querySelectorAll('.section-eyebrow'));
+    eyebrows.forEach((eyebrow) => {
+      prepareScrambleHost(eyebrow);
+    });
+
+    if ('IntersectionObserver' in window && eyebrows.length > 0) {
+      const eyebrowObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            if (el.dataset.eyebrowScrambled === currentLang) return;
+            el.dataset.eyebrowScrambled = currentLang;
+            runScramble(el, 350, true);
+          });
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.2 }
+      );
+
+      eyebrows.forEach((eyebrow) => eyebrowObserver.observe(eyebrow));
+    }
+
+    // Start live rotating Crimson Red hero keyword cycler (3s interval)
+    syncHeroRotatorLanguage(currentLang);
+
+    // Pause all continuous animations when browser tab is hidden
+    document.addEventListener('visibilitychange', () => {
+      const isHidden = Boolean(document.hidden);
+      document.documentElement.classList.toggle('is-tab-hidden', isHidden);
+
+      if (isHidden) {
+        cancelHeroRotatorMotion();
+        activeScrambles.forEach((state) => cancelScramble(state));
+        const list = rotatingHeroPhrases[currentLang] || rotatingHeroPhrases.en;
+        resetHeroRotatorVisual(list[heroPhraseIndex % list.length]);
+      } else {
+        scheduleNextHeroPhrase();
+      }
+    });
+
+    // Respond dynamically if user toggles OS reduced-motion setting
+    reducedMotionMedia.addEventListener('change', (event) => {
+      if (event.matches) {
+        cancelHeroRotatorMotion();
+        activeScrambles.forEach((state) => cancelScramble(state));
+        const list = rotatingHeroPhrases[currentLang] || rotatingHeroPhrases.en;
+        resetHeroRotatorVisual(list[heroPhraseIndex % list.length]);
+      } else {
+        scheduleNextHeroPhrase();
+      }
+    });
+  }
+
+  initKineticMicroInteractions();
+  if (initialLang !== 'en') {
+    applyLanguage(initialLang, false);
+  }
   initGSAPChoreography();
 })();
