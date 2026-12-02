@@ -2,7 +2,7 @@
 
 Static, mobile-first personal portfolio website built with pure HTML5, CSS3, and vanilla JavaScript (ES6+) for zero-configuration deployment on Vercel.
 
-**Target Domain:** `https://aungmyintmyat.vercel.app` *(subject to domain availability)*
+**Live Website:** `https://aungmyintmyat7.vercel.app`
 
 ## Project Structure
 
@@ -61,7 +61,7 @@ git init
 git add index.html styles.css script.js me.jpg .gitignore README.md
 git commit -m "Initial commit: static portfolio website"
 git branch -M main
-git remote add origin https://github.com/AungMyintMyat999/<your-repo-name>.git
+git remote add origin [https://github.com/AungMyintMyat999/aungmyintmyat6.git](https://github.com/AungMyintMyat999/aungmyintmyat6.git)
 git push -u origin main
 ```
 
@@ -75,4 +75,4 @@ git push -u origin main
    - **Build Command:** *(leave empty)*
    - **Output Directory:** *(leave empty)*
 4. Click **Deploy**.
-5. Under **Project Settings → Domains**, assign `aungmyintmyat.vercel.app` (subject to domain availability).
+5. Under **Project Settings → Domains**, assign `aungmyintmyat7.vercel.app`.
