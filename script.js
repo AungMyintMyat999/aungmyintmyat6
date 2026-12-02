@@ -1,49 +1,396 @@
 (() => {
   'use strict';
 
+  const translations = {
+    en: {
+      metaTitle: 'Aung Myint Myat — Cyber Security, Network Security & Computer Science',
+      metaDesc:
+        'Personal portfolio of Aung Myint Myat (Edward), a Statistics & Computer Science undergraduate focused on data-driven cybersecurity, network anomaly detection, and threat analysis.',
+      skip: 'Skip to main content',
+      'nav.about': 'ABOUT',
+      'nav.research': 'RESEARCH',
+      'nav.projects': 'PROJECTS',
+      'nav.journey': 'JOURNEY',
+      'nav.skills': 'SKILLS',
+      'nav.contact': 'CONTACT',
+      'nav.index': 'INDEX // NAVIGATION',
+      'nav.toggleOpen': 'Open navigation menu',
+      'nav.toggleClose': 'Close navigation menu',
+      'hero.status': 'Open to Cybersecurity & AI Engineering roles',
+      'hero.titleLine1': 'Aung Myint Myat',
+      'hero.titleLine2': 'Security & ML.',
+      'hero.subtitle': 'Edward · Cyber Security | Network Security & Computer Science',
+      'hero.bio':
+        'I apply statistical methods and machine learning to cybersecurity, focusing on network anomaly detection, threat analysis, and practical security engineering.',
+      'hero.ctaResearch': 'VIEW RESEARCH',
+      'hero.ctaContact': 'GET IN TOUCH',
+      'hero.ctaGithub': 'GITHUB',
+      'hero.scroll': 'SCROLL',
+      'focus.heading': 'CURRENT FOCUS',
+      'focus.locationLabel': 'LOCATION',
+      'focus.degreeLabel': 'DEGREE',
+      'focus.degreeShort': 'BSc Statistics & CS (2027)',
+      'focus.degreeFull':
+        'BSc Statistics & Computer Science, Sivas Cumhuriyet Üniversitesi (Expected June 2027)',
+      'focus.thesisLabel': 'THESIS',
+      'focus.thesisShort': 'Network Anomaly Detection',
+      'focus.thesisFull': 'Statistical Network Anomaly Detection (CIC-IDS2017)',
+      'focus.datasetLabel': 'BENCHMARK',
+      'research.eyebrow': '— § 01 — RESEARCH',
+      'research.titleLine1': 'Featured',
+      'research.titleLine2': 'research.',
+      'research.ribbon': 'THESIS 2026',
+      'research.kicker': 'UNDERGRADUATE THESIS · 2026',
+      'research.thesisTitle': 'Statistical Network Anomaly Detection',
+      'research.thesisDesc':
+        'End-to-end intrusion detection pipeline on the CIC-IDS2017 enterprise network traffic dataset. Applied Z-score standardization, Principal Component Analysis (PCA), and class-weighted Logistic Regression to detect rare cyberattacks in heavily imbalanced traffic—boosting anomaly recall from 0% to 49% alongside an interactive telemetry workbench.',
+      'research.tagWorkbench': 'TELEMETRY WORKBENCH',
+      'research.repoLink': 'VIEW REPOSITORY ON GITHUB',
+      'research.metricsLabel': 'VERIFIED PIPELINE METRICS',
+      'research.metric1': 'CIC-IDS2017',
+      'research.metric2': '0% → 49% RECALL',
+      'research.metric3': 'Z-SCORE + PCA',
+      'research.metric4': 'LOGISTIC REGRESSION',
+      'research.metricsNote':
+        'Class-weighted optimization on heavily imbalanced enterprise network traffic.',
+      'projects.eyebrow': '— § 02 — PROJECTS',
+      'projects.titleLine1': 'Selected',
+      'projects.titleLine2': 'projects.',
+      'projects.repoLabel': 'GITHUB REPOSITORY',
+      'projects.p1Metric': '89.6% ACCURACY',
+      'projects.p1Title': 'PhishGuard — Real-Time Lexical URL Threat Scanner',
+      'projects.p1Desc':
+        'Full-stack Flask web application powered by a Random Forest classifier (89.6% accuracy). Extracts 7 lexical URL threat signals in real time to score phishing probability without visiting malicious hosts.',
+      'projects.p1Tag3': '7 LEXICAL SIGNALS',
+      'projects.p2Title': 'Phishing URL Detection — Statistical & ML Study',
+      'projects.p2Desc':
+        'Comparative classification study across 10,000 URLs evaluating feature odds ratios, confusion matrices, and ROC curves (0.874 ROC-AUC).',
+      'projects.p2Tag1': '10,000 URLS',
+      'projects.p2Tag2': 'ODDS RATIOS',
+      'projects.p2Tag3': 'ROC CURVES',
+      'projects.p3Title': 'Student Academic Performance Modeling',
+      'projects.p3Desc':
+        'Statistical inference pipeline applying normality audits, Mann-Whitney U and Kruskal-Wallis non-parametric tests, Spearman rank correlation, and OLS multiple regression (R² = 0.829) with VIF diagnostics.',
+      'projects.p3Tag1': 'NON-PARAMETRIC TESTS',
+      'journey.eyebrow': '— § 03 — JOURNEY',
+      'journey.titleLine1': 'A line of',
+      'journey.titleLine2': 'deliberate moves.',
+      'journey.legendActive': 'ACTIVE / ONGOING',
+      'journey.legendCompleted': 'COMPLETED',
+      'journey.statusActive': 'CURRENT',
+      'journey.statusOngoing': 'ONGOING',
+      'journey.statusCompleted': 'COMPLETED',
+      'journey.m1Period': '2023 – 2027 EXPECTED',
+      'journey.m1Title': 'BSc in Statistics & Computer Science',
+      'journey.m1Org': 'Sivas Cumhuriyet Üniversitesi · Türkiye',
+      'journey.m1Desc':
+        'Mathematical statistics, probability theory, multivariate statistical distributions, algorithms, databases, and artificial intelligence.',
+      'journey.m2Title': 'Practical Security Labs',
+      'journey.m2Org': 'TryHackMe & Home Lab',
+      'journey.m2Desc':
+        'Penetration testing methodology, network reconnaissance, web vulnerability analysis (Burp Suite), and Linux security fundamentals.',
+      'journey.m3Title': 'Cisco Networking Academy Certifications',
+      'journey.m3Org': 'Cybersecurity, Endpoint Security & Networking',
+      'journey.m3Desc':
+        'Network defense, endpoint protection, threat mitigation, and TCP/IP fundamentals.',
+      'about.eyebrow': '— § 04 — ABOUT',
+      'about.titleLine1': 'Statistical rigor,',
+      'about.titleLine2': 'practical defense.',
+      'about.kicker': 'BACKGROUND & FOCUS',
+      'about.heading': 'Bridging Statistical Rigor & Practical Security',
+      'about.bio':
+        'Fourth-year Statistics & Computer Science undergraduate focused on data-driven cybersecurity. Bridging statistical inference and machine learning with practical threat detection, vulnerability assessment, and network defense.',
+      'skills.eyebrow': '— § 05 — SKILLS',
+      'skills.titleLine1': 'Technical',
+      'skills.titleLine2': 'architecture.',
+      'skills.cat1': 'Security & Network Analysis',
+      'skills.cat2': 'Statistics & Machine Learning',
+      'skills.cat3': 'Software & Data Engineering',
+      'skills.s1Recon': 'Network Reconnaissance',
+      'skills.s1Anomaly': 'Anomaly Detection',
+      'skills.s1Phishing': 'Lexical Phishing Analysis',
+      'skills.s2Hypo': 'Hypothesis Testing',
+      'contact.eyebrow': '— § 06 — CONTACT',
+      'contact.titleLine1': 'Open for',
+      'contact.titleLine2': 'collaboration.',
+      'contact.kicker': 'CONNECT & INQUIRIES',
+      'contact.heading': 'Open to Cybersecurity & Data Internships',
+      'contact.desc':
+        'Reach out directly via email or connect on LinkedIn, GitHub, and TryHackMe.',
+      'contact.email': 'EMAIL ME',
+      'footer.copy': '© 2026 Aung Myint Myat. All rights reserved.',
+      'footer.top': 'BACK TO TOP',
+      'quick.title': 'QUICK ACTIONS',
+      'quick.top': 'Back to Top',
+      'quick.email': 'Email Me',
+      'quick.fabAria': 'Quick actions and scroll to top',
+    },
+    tr: {
+      metaTitle: 'Aung Myint Myat — Siber Güvenlik, Ağ Güvenliği ve Bilgisayar Bilimleri',
+      metaDesc:
+        'Aung Myint Myat (Edward) kişisel portföyü — veri odaklı siber güvenlik, ağ anomali tespiti ve tehdit analizine odaklanan İstatistik ve Bilgisayar Bilimleri lisans öğrencisi.',
+      skip: 'Ana içeriğe geç',
+      'nav.about': 'HAKKIMDA',
+      'nav.research': 'ARAŞTIRMA',
+      'nav.projects': 'PROJELER',
+      'nav.journey': 'YOLCULUK',
+      'nav.skills': 'YETENEKLER',
+      'nav.contact': 'İLETİŞİM',
+      'nav.index': 'DİZİN // GEZİNTİ',
+      'nav.toggleOpen': 'Gezinti menüsünü aç',
+      'nav.toggleClose': 'Gezinti menüsünü kapat',
+      'hero.status': 'Siber Güvenlik ve Yapay Zeka Mühendisliği rollerine açık',
+      'hero.titleLine1': 'Aung Myint Myat',
+      'hero.titleLine2': 'Güvenlik ve ML.',
+      'hero.subtitle': 'Edward · Siber Güvenlik | Ağ Güvenliği ve Bilgisayar Bilimleri',
+      'hero.bio':
+        'İstatistiksel yöntemleri ve makine öğrenimini siber güvenliğe uyguluyorum; ağ anomali tespiti, tehdit analizi ve pratik güvenlik mühendisliğine odaklanıyorum.',
+      'hero.ctaResearch': 'ARAŞTIRMAYI İNCELE',
+      'hero.ctaContact': 'İLETİŞİME GEÇ',
+      'hero.ctaGithub': 'GITHUB',
+      'hero.scroll': 'KAYDIR',
+      'focus.heading': 'GÜNCEL ODAK',
+      'focus.locationLabel': 'KONUM',
+      'focus.degreeLabel': 'DERECE',
+      'focus.degreeShort': 'İstatistik ve Bilgisayar Bilimleri (2027)',
+      'focus.degreeFull':
+        'İstatistik ve Bilgisayar Bilimleri Lisans, Sivas Cumhuriyet Üniversitesi (Beklenen Haziran 2027)',
+      'focus.thesisLabel': 'TEZ',
+      'focus.thesisShort': 'Ağ Anomali Tespiti',
+      'focus.thesisFull': 'İstatistiksel Ağ Anomali Tespiti (CIC-IDS2017)',
+      'focus.datasetLabel': 'VERİ SETİ',
+      'research.eyebrow': '— § 01 — ARAŞTIRMA',
+      'research.titleLine1': 'Öne çıkan',
+      'research.titleLine2': 'araştırma.',
+      'research.ribbon': 'TEZ 2026',
+      'research.kicker': 'LİSANS BİTİRME TEZİ · 2026',
+      'research.thesisTitle': 'İstatistiksel Ağ Anomali Tespiti',
+      'research.thesisDesc':
+        'CIC-IDS2017 kurumsal ağ trafiği veri seti üzerinde uçtan uca saldırı tespit hattı. Yüksek dengesiz trafikte nadir siber saldırıları yakalamak için Z-skoru standartlaştırması, Temel Bileşenler Analizi (PCA) ve sınıf ağırlıklı Lojistik Regresyon uygulandı—etkileşimli telemetri çalışma ortamıyla birlikte anomali duyarlılığı (recall) %0’dan %49’a çıkarıldı.',
+      'research.tagWorkbench': 'TELEMETRİ ÇALIŞMA ORTAMI',
+      'research.repoLink': 'GITHUB DEPOSUNU GÖRÜNTÜLE',
+      'research.metricsLabel': 'DOĞRULANMIŞ HAT METRİKLERİ',
+      'research.metric1': 'CIC-IDS2017',
+      'research.metric2': '%0 → %49 RECALL',
+      'research.metric3': 'Z-SKORU + PCA',
+      'research.metric4': 'LOJİSTİK REGRESYON',
+      'research.metricsNote':
+        'Yüksek dengesiz kurumsal ağ trafiğinde sınıf ağırlıklı optimizasyon.',
+      'projects.eyebrow': '— § 02 — PROJELER',
+      'projects.titleLine1': 'Seçili',
+      'projects.titleLine2': 'projeler.',
+      'projects.repoLabel': 'GITHUB DEPOSU',
+      'projects.p1Metric': '%89.6 DOĞRULUK',
+      'projects.p1Title': 'PhishGuard — Gerçek Zamanlı Sözcüksel URL Tehdit Tarayıcı',
+      'projects.p1Desc':
+        'Random Forest sınıflandırıcısı (%89.6 doğruluk) ile desteklenen tam yığın Flask web uygulaması. Zararlı sunuculara bağlanmadan kimlik avı olasılığını puanlamak için gerçek zamanlı 7 sözcüksel URL tehdit sinyali çıkarır.',
+      'projects.p1Tag3': '7 SÖZCÜKSEL SİNYAL',
+      'projects.p2Title': 'Kimlik Avı URL Tespiti — İstatistiksel ve ML Çalışması',
+      'projects.p2Desc':
+        '10.000 URL üzerinde öznitelik olasılık oranlarını, karmaşıklık matrislerini ve ROC eğrilerini (0.874 ROC-AUC) değerlendiren karşılaştırmalı sınıflandırma çalışması.',
+      'projects.p2Tag1': '10.000 URL',
+      'projects.p2Tag2': 'OLASILIK ORANLARI',
+      'projects.p2Tag3': 'ROC EĞRİLERİ',
+      'projects.p3Title': 'Öğrenci Akademik Performans Modellemesi',
+      'projects.p3Desc':
+        'Normallik denetimleri, Mann-Whitney U ve Kruskal-Wallis parametrik olmayan testler, Spearman sıra korelasyonu ve VIF tanılarıyla çoklu OLS regresyonu (R² = 0.829) uygulayan istatistiksel çıkarım hattı.',
+      'projects.p3Tag1': 'NON-PARAMETRİK TESTLER',
+      'journey.eyebrow': '— § 03 — YOLCULUK',
+      'journey.titleLine1': 'Bilinçli adımlarla',
+      'journey.titleLine2': 'bir yolculuk.',
+      'journey.legendActive': 'AKTİF / DEVAM EDİYOR',
+      'journey.legendCompleted': 'TAMAMLANDI',
+      'journey.statusActive': 'GÜNCEL',
+      'journey.statusOngoing': 'DEVAM EDİYOR',
+      'journey.statusCompleted': 'TAMAMLANDI',
+      'journey.m1Period': '2023 – 2027 BEKLENEN',
+      'journey.m1Title': 'İstatistik ve Bilgisayar Bilimleri Lisans',
+      'journey.m1Org': 'Sivas Cumhuriyet Üniversitesi · Türkiye',
+      'journey.m1Desc':
+        'Matematiksel istatistik, olasılık teorisi, çok değişkenli istatistiksel dağılımlar, algoritmalar, veritabanları ve yapay zeka.',
+      'journey.m2Title': 'Pratik Güvenlik Laboratuvarları',
+      'journey.m2Org': 'TryHackMe ve Ev Laboratuvarı',
+      'journey.m2Desc':
+        'Sızma testi metodolojisi, ağ keşfi, web güvenlik açığı analizi (Burp Suite) ve Linux güvenlik temelleri.',
+      'journey.m3Title': 'Cisco Networking Academy Sertifikaları',
+      'journey.m3Org': 'Siber Güvenlik, Uç Nokta Güvenliği ve Ağ',
+      'journey.m3Desc':
+        'Ağ savunması, uç nokta koruması, tehdit azaltma ve TCP/IP temelleri.',
+      'about.eyebrow': '— § 04 — HAKKIMDA',
+      'about.titleLine1': 'İstatistiksel titizlik,',
+      'about.titleLine2': 'pratik savunma.',
+      'about.kicker': 'GEÇMİŞ VE ODAK',
+      'about.heading': 'İstatistiksel Titizlik ile Pratik Güvenliği Birleştirmek',
+      'about.bio':
+        'Veri odaklı siber güvenliğe odaklanan dördüncü sınıf İstatistik ve Bilgisayar Bilimleri lisans öğrencisi. İstatistiksel çıkarım ve makine öğrenimini pratik tehdit tespiti, güvenlik açığı değerlendirmesi ve ağ savunmasıyla birleştiriyorum.',
+      'skills.eyebrow': '— § 05 — YETENEKLER',
+      'skills.titleLine1': 'Teknik',
+      'skills.titleLine2': 'mimari.',
+      'skills.cat1': 'Güvenlik ve Ağ Analizi',
+      'skills.cat2': 'İstatistik ve Makine Öğrenimi',
+      'skills.cat3': 'Yazılım ve Veri Mühendisliği',
+      'skills.s1Recon': 'Ağ Keşfi',
+      'skills.s1Anomaly': 'Anomali Tespiti',
+      'skills.s1Phishing': 'Sözcüksel Phishing Analizi',
+      'skills.s2Hypo': 'Hipotez Testleri',
+      'contact.eyebrow': '— § 06 — İLETİŞİM',
+      'contact.titleLine1': 'İş birliğine',
+      'contact.titleLine2': 'açık.',
+      'contact.kicker': 'BAĞLANTI VE İLETİŞİM',
+      'contact.heading': 'Siber Güvenlik ve Veri Stajlarına Açık',
+      'contact.desc':
+        'Doğrudan e-posta üzerinden ulaşabilir veya LinkedIn, GitHub ve TryHackMe üzerinden bağlantı kurabilirsiniz.',
+      'contact.email': 'E-POSTA GÖNDER',
+      'footer.copy': '© 2026 Aung Myint Myat. Tüm hakları saklıdır.',
+      'footer.top': 'YUKARI ÇIK',
+      'quick.title': 'HIZLI ERİŞİM',
+      'quick.top': 'Yukarı Çık',
+      'quick.email': 'E-posta Gönder',
+      'quick.fabAria': 'Hızlı erişim ve yukarı çık',
+    },
+  };
+
+  let currentLang = 'en';
+
+  const progressBar = document.getElementById('scroll-progress-bar');
   const navToggle = document.getElementById('nav-toggle');
-  const siteNav = document.getElementById('site-nav');
+  const mobileOverlay = document.getElementById('mobile-overlay');
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
-  const desktopMedia = window.matchMedia('(min-width: 768px)');
+  const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
+  const fabBtn = document.getElementById('fab-btn');
+  const quickMenu = document.getElementById('quick-action-menu');
+  const quickWrap = document.getElementById('quick-action-wrap');
+
+  const desktopMedia = window.matchMedia('(min-width: 1024px)');
   const reducedMotionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function setMenuOpen(isOpen) {
-    if (!navToggle || !siteNav) return;
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-    siteNav.classList.toggle('is-open', isOpen);
+  /* ==========================================================================
+     1. Top Scroll Progress Bar (Native, zero-dependency, rAF-throttled)
+     ========================================================================== */
+  let progressTicking = false;
+
+  function updateScrollProgress() {
+    progressTicking = false;
+    if (!progressBar) return;
+    const doc = document.documentElement;
+    const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 0);
+    const ratio = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
+    progressBar.style.transform = `scaleX(${ratio})`;
   }
 
-  if (navToggle && siteNav) {
+  function requestProgressUpdate() {
+    if (progressTicking) return;
+    progressTicking = true;
+    window.requestAnimationFrame(updateScrollProgress);
+  }
+
+  window.addEventListener('scroll', requestProgressUpdate, { passive: true });
+  window.addEventListener('resize', requestProgressUpdate, { passive: true });
+  updateScrollProgress();
+
+  /* ==========================================================================
+     2. EN / TR Language Toggle
+     ========================================================================== */
+  function applyLanguage(lang, persist = true) {
+    const dict = translations[lang] || translations.en;
+    currentLang = lang === 'tr' ? 'tr' : 'en';
+
+    document.documentElement.lang = currentLang;
+    document.title = dict.metaTitle;
+
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', dict.metaDesc);
+    }
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+        el.textContent = dict[key];
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-aria');
+      if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+        el.setAttribute('aria-label', dict[key]);
+      }
+    });
+
+    if (navToggle) {
+      const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-label', isOpen ? dict['nav.toggleClose'] : dict['nav.toggleOpen']);
+    }
+
+    langButtons.forEach((btn) => {
+      const isMatch = btn.getAttribute('data-lang') === currentLang;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-pressed', String(isMatch));
+    });
+
+    if (persist) {
+      try {
+        window.localStorage.setItem('amm_portfolio_lang', currentLang);
+      } catch (_err) {
+        // Ignore storage errors in private browsing
+      }
+    }
+
+    if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === 'function') {
+      window.requestAnimationFrame(() => {
+        window.ScrollTrigger.refresh();
+      });
+    }
+  }
+
+  let initialLang = 'en';
+  try {
+    const storedLang = window.localStorage.getItem('amm_portfolio_lang');
+    if (storedLang === 'tr' || storedLang === 'en') {
+      initialLang = storedLang;
+    }
+  } catch (_err) {
+    initialLang = 'en';
+  }
+
+  langButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetLang = btn.getAttribute('data-lang');
+      if (targetLang && targetLang !== currentLang) {
+        applyLanguage(targetLang, true);
+      }
+    });
+  });
+
+  if (initialLang !== 'en') {
+    applyLanguage(initialLang, false);
+  }
+
+  /* ==========================================================================
+     3. Full-Screen Mobile Navigation Overlay
+     ========================================================================== */
+  function setMenuOpen(isOpen) {
+    if (!navToggle || !mobileOverlay) return;
+    const dict = translations[currentLang] || translations.en;
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+    navToggle.setAttribute('aria-label', isOpen ? dict['nav.toggleClose'] : dict['nav.toggleOpen']);
+    mobileOverlay.classList.toggle('is-open', isOpen);
+    mobileOverlay.setAttribute('aria-hidden', String(!isOpen));
+    document.body.classList.toggle('menu-open', isOpen);
+  }
+
+  if (navToggle && mobileOverlay) {
     navToggle.addEventListener('click', () => {
       const currentlyOpen = navToggle.getAttribute('aria-expanded') === 'true';
       setMenuOpen(!currentlyOpen);
     });
 
-    // Close mobile menu when a nav link is selected
-    navLinks.forEach((link) => {
+    mobileOverlay.querySelectorAll('.mobile-nav-link').forEach((link) => {
       link.addEventListener('click', () => {
         setMenuOpen(false);
       });
     });
 
-    // Close mobile menu on Escape key
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
-        setMenuOpen(false);
-        navToggle.focus();
-      }
-    });
-
-    // Close mobile menu on outside click
-    document.addEventListener('click', (event) => {
-      if (navToggle.getAttribute('aria-expanded') !== 'true') return;
-      const target = event.target;
-      if (target instanceof Node && !siteNav.contains(target) && !navToggle.contains(target)) {
-        setMenuOpen(false);
-      }
-    });
-
-    // Reset menu state when crossing to desktop viewport
     desktopMedia.addEventListener('change', (event) => {
       if (event.matches) {
         setMenuOpen(false);
@@ -51,7 +398,52 @@
     });
   }
 
-  // Smooth anchor scrolling with sticky header offset & reduced-motion support
+  /* ==========================================================================
+     4. Floating Quick-Action Button & Popover
+     ========================================================================== */
+  function setQuickMenuOpen(isOpen) {
+    if (!fabBtn || !quickMenu) return;
+    fabBtn.setAttribute('aria-expanded', String(isOpen));
+    quickMenu.classList.toggle('is-open', isOpen);
+    quickMenu.setAttribute('aria-hidden', String(!isOpen));
+  }
+
+  if (fabBtn && quickMenu) {
+    fabBtn.addEventListener('click', () => {
+      const currentlyOpen = fabBtn.getAttribute('aria-expanded') === 'true';
+      setQuickMenuOpen(!currentlyOpen);
+    });
+
+    quickMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        setQuickMenuOpen(false);
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (fabBtn.getAttribute('aria-expanded') !== 'true') return;
+      const target = event.target;
+      if (target instanceof Node && quickWrap && !quickWrap.contains(target)) {
+        setQuickMenuOpen(false);
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (navToggle && navToggle.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      navToggle.focus();
+    }
+    if (fabBtn && fabBtn.getAttribute('aria-expanded') === 'true') {
+      setQuickMenuOpen(false);
+      fabBtn.focus();
+    }
+  });
+
+  /* ==========================================================================
+     5. Smooth Anchor Scrolling & Active Section Highlighting
+     ========================================================================== */
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (event) => {
       const targetId = anchor.getAttribute('href');
@@ -66,18 +458,22 @@
         block: 'start',
       });
 
-      if (history.pushState) {
-        history.pushState(null, '', targetId);
+      if (window.history && window.history.pushState) {
+        window.history.pushState(null, '', targetId);
       }
     });
   });
 
-  // Active navigation link highlighting via IntersectionObserver
-  const observedSections = navLinks
-    .map((link) => {
-      const id = link.getAttribute('href');
-      return id ? document.querySelector(id) : null;
-    })
+  const sectionIds = Array.from(
+    new Set(
+      navLinks
+        .map((link) => link.getAttribute('href'))
+        .filter((href) => href && href.startsWith('#'))
+    )
+  );
+
+  const observedSections = sectionIds
+    .map((id) => document.querySelector(id))
     .filter((section) => section !== null);
 
   function setActiveLink(sectionId) {
@@ -93,7 +489,7 @@
   }
 
   if ('IntersectionObserver' in window && observedSections.length > 0) {
-    const observer = new IntersectionObserver(
+    const sectionObserver = new IntersectionObserver(
       (entries) => {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
@@ -104,11 +500,229 @@
         }
       },
       {
-        rootMargin: '-20% 0px -60% 0px',
+        rootMargin: '-22% 0px -58% 0px',
         threshold: [0.1, 0.35, 0.6],
       }
     );
 
-    observedSections.forEach((section) => observer.observe(section));
+    observedSections.forEach((section) => sectionObserver.observe(section));
   }
+
+  /* ==========================================================================
+     6. Timeline Node Lighting Fallback + GSAP 3 / ScrollTrigger Choreography
+        (Strictly progressive enhancement: CSS defaults keep everything visible)
+     ========================================================================== */
+  const timelineItems = Array.from(document.querySelectorAll('.timeline-item'));
+
+  function initTimelineObserverFallback() {
+    if (!('IntersectionObserver' in window)) {
+      timelineItems.forEach((item) => item.classList.add('is-lit'));
+      return;
+    }
+
+    const timelineObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-lit');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.15 }
+    );
+
+    timelineItems.forEach((item) => timelineObserver.observe(item));
+  }
+
+  function initGSAPChoreography() {
+    const gsap = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+
+    if (!gsap || !ScrollTrigger || reducedMotionMedia.matches) {
+      initTimelineObserverFallback();
+      return;
+    }
+
+    try {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // 1. Hero Masked Text Reveal ("coming out" upward out of invisible baseline)
+      const heroLines = document.querySelectorAll('.hero-headline .reveal-line');
+      if (heroLines.length > 0) {
+        gsap.from(heroLines, {
+          yPercent: 105,
+          duration: 0.9,
+          ease: 'power4.out',
+          stagger: 0.09,
+          clearProps: 'transform',
+        });
+      }
+
+      // Hero supporting elements
+      const heroStaggerTargets = document.querySelectorAll(
+        '.hero-status, .hero-role, .hero-bio, .hero-actions, .hero-spec-strip'
+      );
+      if (heroStaggerTargets.length > 0) {
+        gsap.from(heroStaggerTargets, {
+          y: 16,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.07,
+          delay: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+      }
+
+      const heroMedia = document.querySelector('.hero-media');
+      if (heroMedia) {
+        gsap.from(heroMedia, {
+          y: 22,
+          opacity: 0,
+          duration: 0.85,
+          delay: 0.18,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+      }
+
+      const trackedTweens = [];
+
+      function trackScrollTween(triggerEl, tween) {
+        trackedTweens.push({ triggerEl, tween });
+      }
+
+      function revealVisibleOrPassed() {
+        const viewportH = window.innerHeight || document.documentElement.clientHeight;
+        const nearBottom =
+          window.scrollY + viewportH >= document.documentElement.scrollHeight - 48;
+
+        trackedTweens.forEach((entry) => {
+          if (!entry.tween || entry.tween.progress() >= 1) return;
+          const rect = entry.triggerEl.getBoundingClientRect();
+          if (nearBottom || rect.top <= viewportH * 0.96) {
+            entry.tween.progress(1);
+          }
+        });
+
+        timelineItems.forEach((item) => {
+          if (item.classList.contains('is-lit')) return;
+          const rect = item.getBoundingClientRect();
+          if (nearBottom || rect.top <= viewportH * 0.92) {
+            item.classList.add('is-lit');
+          }
+        });
+      }
+
+      // 2. Section Masked Headlines on Scroll (90ms stagger, power4.out)
+      document.querySelectorAll('.section-headline').forEach((headline) => {
+        const lines = headline.querySelectorAll('.reveal-line');
+        if (lines.length === 0) return;
+
+        const tween = gsap.from(lines, {
+          yPercent: 105,
+          duration: 0.85,
+          ease: 'power4.out',
+          stagger: 0.09,
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: headline,
+            start: 'top 94%',
+            fastScrollEnd: true,
+            once: true,
+          },
+        });
+        trackScrollTween(headline, tween);
+      });
+
+      // 3. Hairline Dividers Drawing Horizontally
+      document.querySelectorAll('.hairline-draw').forEach((divider) => {
+        const tween = gsap.from(divider, {
+          scaleX: 0,
+          duration: 0.85,
+          ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: divider,
+            start: 'top 95%',
+            fastScrollEnd: true,
+            once: true,
+          },
+        });
+        trackScrollTween(divider, tween);
+      });
+
+      // 4. Staggered Tag Boxes & Metric Boxes
+      document.querySelectorAll('.stagger-tags').forEach((group) => {
+        const items = group.children;
+        if (!items || items.length === 0) return;
+
+        const tween = gsap.from(items, {
+          y: 14,
+          opacity: 0,
+          duration: 0.48,
+          stagger: 0.055,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: group,
+            start: 'top 94%',
+            fastScrollEnd: true,
+            once: true,
+          },
+        });
+        trackScrollTween(group, tween);
+      });
+
+      // 5. Timeline Nodes Lighting Up & Milestone Entrance
+      timelineItems.forEach((item) => {
+        const card = item.querySelector('.timeline-card');
+        ScrollTrigger.create({
+          trigger: item,
+          start: 'top 88%',
+          fastScrollEnd: true,
+          once: true,
+          onEnter: () => {
+            item.classList.add('is-lit');
+          },
+        });
+
+        if (card) {
+          const tween = gsap.from(card, {
+            y: 20,
+            opacity: 0,
+            duration: 0.65,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 92%',
+              fastScrollEnd: true,
+              once: true,
+            },
+          });
+          trackScrollTween(item, tween);
+        }
+      });
+
+      let revealTicking = false;
+      function scheduleRevealCheck() {
+        if (revealTicking) return;
+        revealTicking = true;
+        window.requestAnimationFrame(() => {
+          revealTicking = false;
+          revealVisibleOrPassed();
+        });
+      }
+
+      window.addEventListener('scroll', scheduleRevealCheck, { passive: true });
+      window.addEventListener('resize', scheduleRevealCheck, { passive: true });
+      revealVisibleOrPassed();
+    } catch (_err) {
+      initTimelineObserverFallback();
+    }
+  }
+
+  initGSAPChoreography();
 })();
