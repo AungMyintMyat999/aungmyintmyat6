@@ -1,6 +1,6 @@
 /* ==========================================================================
    Swiss-Architectural Kinetic Editorial Portfolio
-   Obsidian Black (#08080A) + Crimson Red (#B91C1C) + Crisp White (#F5F5F7)
+   Obsidian Black (#08080A) + Refined Teal (#0D9488) + Crisp White (#F5F5F7)
    ========================================================================== */
 
 :root {
@@ -11,11 +11,12 @@
   --hairline-subtle: rgba(255, 255, 255, 0.06);
   --hairline-strong: rgba(255, 255, 255, 0.24);
 
-  --accent: #B91C1C;
-  --accent-hover: #DC2626;
-  --accent-tint: rgba(185, 28, 28, 0.12);
-  --accent-border: rgba(185, 28, 28, 0.55);
-  --accent-glow: rgba(185, 28, 28, 0.55);
+  --accent: #0D9488;
+  --accent-hover: #0F766E;
+  --accent-bright: #14B8A6;
+  --accent-tint: rgba(13, 148, 136, 0.12);
+  --accent-border: rgba(13, 148, 136, 0.55);
+  --accent-glow: rgba(13, 148, 136, 0.55);
 
   --emerald: #4ADE80;
   --text-primary: #F5F5F7;
@@ -127,7 +128,7 @@ html.is-tab-hidden .marquee-track {
 
 /* Keyboard Accessibility */
 :focus-visible {
-  outline: 2px solid var(--accent-hover);
+  outline: 2px solid var(--accent-bright);
   outline-offset: 3px;
   border-radius: var(--radius-micro);
 }
@@ -145,7 +146,7 @@ html.is-tab-hidden .marquee-track {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  border: 1px solid var(--accent-hover);
+  border: 1px solid var(--accent-bright);
   border-radius: var(--radius-sharp);
   transition: top var(--transition-fast);
 }
@@ -163,7 +164,7 @@ html.is-tab-hidden .marquee-track {
 }
 
 /* ==========================================================================
-   Top Scroll Progress Bar (Fixed 2px Crimson)
+   Top Scroll Progress Bar (Fixed 2px Refined Teal)
    ========================================================================== */
 .scroll-progress {
   position: fixed;
@@ -225,7 +226,7 @@ html.is-tab-hidden .marquee-track {
 
 .brand:hover .brand-monogram,
 .brand:focus-visible .brand-monogram {
-  color: var(--accent-hover);
+  color: var(--accent-bright);
 }
 
 .brand-divider {
@@ -353,7 +354,7 @@ html.is-tab-hidden .marquee-track {
 
 .nav-toggle:hover,
 .nav-toggle:focus-visible {
-  border-color: var(--accent-hover);
+  border-color: var(--accent-bright);
   background-color: var(--accent-tint);
 }
 
@@ -561,7 +562,7 @@ html.is-tab-hidden .marquee-track {
   color: var(--text-primary);
 }
 
-.headline-crimson {
+.headline-accent {
   color: var(--accent);
 }
 
@@ -607,7 +608,7 @@ html.is-tab-hidden .marquee-track {
 .btn-outline:hover,
 .btn-outline:focus-visible {
   background-color: var(--accent-tint);
-  border-color: var(--accent-hover);
+  border-color: var(--accent-bright);
   color: var(--text-primary);
 }
 
@@ -643,12 +644,12 @@ html.is-tab-hidden .marquee-track {
 
 .editorial-link:hover,
 .editorial-link:focus-visible {
-  border-color: var(--accent-hover);
+  border-color: var(--accent-bright);
   color: var(--text-primary);
 }
 
 .link-arrow {
-  color: var(--accent-hover);
+  color: var(--accent-bright);
   transition: transform var(--transition-fast);
 }
 
@@ -798,7 +799,7 @@ html.is-tab-hidden .marquee-track {
   color: var(--accent);
 }
 
-/* Live Rotating Crimson Keyword Line (Stable Height, Zero CLS) */
+/* Live Rotating Refined Teal Keyword Line (Stable Height, Zero CLS) */
 .hero-rotator-mask {
   min-height: 1.16em;
 }
@@ -835,7 +836,7 @@ html.is-tab-hidden .marquee-track {
   display: inline-block;
 }
 
-/* Softly Blinking Crimson Terminal Block Cursor */
+/* Softly Blinking Refined Teal Terminal Block Cursor */
 .terminal-cursor {
   display: inline-block;
   width: 0.38em;
@@ -843,7 +844,7 @@ html.is-tab-hidden .marquee-track {
   margin-left: 0.12em;
   vertical-align: -0.04em;
   background-color: var(--accent);
-  box-shadow: 0 0 12px rgba(185, 28, 28, 0.55);
+  box-shadow: 0 0 12px rgba(13, 148, 136, 0.55);
   flex-shrink: 0;
   will-change: opacity;
   animation: terminalCursorBlink 1.1s ease-in-out infinite;
@@ -950,7 +951,7 @@ html.is-tab-hidden .marquee-track {
   background-color: var(--surface);
   overflow: hidden;
   aspect-ratio: 1132 / 1182;
-  box-shadow: 10px 10px 0 0 rgba(185, 28, 28, 0.14);
+  box-shadow: 10px 10px 0 0 rgba(13, 148, 136, 0.14);
 }
 
 .portrait-frame img {
@@ -1017,7 +1018,7 @@ html.is-tab-hidden .marquee-track {
   width: 1px;
   height: 44px;
   overflow: hidden;
-  background-color: rgba(185, 28, 28, 0.28);
+  background-color: rgba(13, 148, 136, 0.28);
 }
 
 .scroll-cue-line::after {
@@ -1029,8 +1030,8 @@ html.is-tab-hidden .marquee-track {
   height: 18px;
   background: linear-gradient(
     to bottom,
-    rgba(185, 28, 28, 0) 0%,
-    var(--accent-hover) 55%,
+    rgba(13, 148, 136, 0) 0%,
+    var(--accent-bright) 55%,
     var(--text-primary) 100%
   );
   will-change: transform;
@@ -1137,7 +1138,7 @@ html.is-tab-hidden .marquee-track {
 }
 
 /* ==========================================================================
-   § 01 — FEATURED RESEARCH (THESIS PLATE + DIAGONAL CORNER RIBBON)
+   01 — FEATURED RESEARCH (THESIS PLATE + DIAGONAL CORNER RIBBON)
    ========================================================================== */
 .thesis-plate {
   position: relative;
@@ -1147,7 +1148,7 @@ html.is-tab-hidden .marquee-track {
   border-radius: var(--radius-sharp);
   padding: 46px 24px 28px;
   overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(185, 28, 28, 0.12) inset;
+  box-shadow: 0 0 0 1px rgba(13, 148, 136, 0.12) inset;
 }
 
 /* Clipped Diagonal Corner Ribbon ("THESIS 2026") */
@@ -1251,7 +1252,7 @@ html.is-tab-hidden .marquee-track {
 }
 
 .metric-tag-box:hover {
-  border-color: var(--accent-hover);
+  border-color: var(--accent-bright);
 }
 
 .metric-box-index {
@@ -1273,7 +1274,7 @@ html.is-tab-hidden .marquee-track {
 }
 
 /* ==========================================================================
-   § 02 — SELECTED PROJECTS & § 05 — SKILLS (3-COLUMN ARCHITECTURAL GRID)
+   02 — SELECTED PROJECTS & 05 — SKILLS (3-COLUMN ARCHITECTURAL GRID)
    ========================================================================== */
 .architectural-grid-3 {
   position: relative;
@@ -1352,7 +1353,7 @@ html.is-tab-hidden .marquee-track {
 }
 
 /* ==========================================================================
-   § 03 — JOURNEY (INTERACTIVE VERTICAL CRIMSON TIMELINE)
+   03 — JOURNEY (INTERACTIVE VERTICAL REFINED TEAL TIMELINE)
    ========================================================================== */
 .timeline-legend {
   position: relative;
@@ -1401,7 +1402,7 @@ html.is-tab-hidden .marquee-track {
   gap: 24px;
 }
 
-/* Continuous 1px vertical Crimson Red line */
+/* Continuous 1px vertical Refined Teal line */
 .timeline::before {
   content: '';
   position: absolute;
@@ -1426,11 +1427,11 @@ html.is-tab-hidden .marquee-track {
   transition: transform var(--transition-med), box-shadow var(--transition-med), border-color var(--transition-fast);
 }
 
-/* Current/Active milestone: glowing filled #B91C1C circle node */
+/* Current/Active milestone: glowing filled #0D9488 circle node */
 .node-active {
   background-color: var(--accent);
-  border: 2px solid var(--accent-hover);
-  box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.2), 0 0 16px rgba(185, 28, 28, 0.7);
+  border: 2px solid var(--accent-bright);
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.2), 0 0 16px rgba(13, 148, 136, 0.7);
 }
 
 /* Completed milestone: hollow ring node */
@@ -1442,13 +1443,13 @@ html.is-tab-hidden .marquee-track {
 
 .timeline-item.is-lit .node-active {
   transform: scale(1.16);
-  box-shadow: 0 0 0 5px rgba(185, 28, 28, 0.28), 0 0 22px rgba(220, 38, 38, 0.85);
+  box-shadow: 0 0 0 5px rgba(13, 148, 136, 0.28), 0 0 22px rgba(20, 184, 166, 0.85);
 }
 
 .timeline-item.is-lit .node-completed {
   transform: scale(1.1);
-  border-color: var(--accent-hover);
-  box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.16);
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.16);
 }
 
 .timeline-card {
@@ -1532,7 +1533,7 @@ html.is-tab-hidden .marquee-track {
 }
 
 /* ==========================================================================
-   § 04 — ABOUT & CURRENT FOCUS DOSSIER
+   04 — ABOUT & CURRENT FOCUS DOSSIER
    ========================================================================== */
 .about-grid {
   position: relative;
@@ -1618,7 +1619,7 @@ html.is-tab-hidden .marquee-track {
 }
 
 /* ==========================================================================
-   § 05 — TECHNICAL SKILLS
+   05 — TECHNICAL SKILLS
    ========================================================================== */
 .skill-card {
   display: flex;
@@ -1642,7 +1643,7 @@ html.is-tab-hidden .marquee-track {
 }
 
 /* ==========================================================================
-   § 06 — CONTACT
+   06 — CONTACT
    ========================================================================== */
 .contact-plate {
   display: flex;
@@ -1723,7 +1724,7 @@ html.is-tab-hidden .marquee-track {
 }
 
 /* ==========================================================================
-   Floating Quick-Action Button (Circular #B91C1C) & Architectural Popover
+   Floating Quick-Action Button (Circular #0D9488) & Architectural Popover
    ========================================================================== */
 .quick-action-wrap {
   position: fixed;
@@ -1747,7 +1748,7 @@ html.is-tab-hidden .marquee-track {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(185, 28, 28, 0.4);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(13, 148, 136, 0.4);
   transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
@@ -1755,7 +1756,7 @@ html.is-tab-hidden .marquee-track {
 .fab-btn:focus-visible {
   background-color: var(--accent-hover);
   transform: translateY(-2px);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75), 0 0 18px rgba(220, 38, 38, 0.45);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75), 0 0 18px rgba(20, 184, 166, 0.45);
 }
 
 .fab-icon {

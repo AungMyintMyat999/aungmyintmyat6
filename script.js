@@ -36,7 +36,7 @@
       'focus.thesisShort': 'Network Anomaly Detection',
       'focus.thesisFull': 'Statistical Network Anomaly Detection (CIC-IDS2017)',
       'focus.datasetLabel': 'BENCHMARK',
-      'research.eyebrow': '— § 01 — RESEARCH',
+      'research.eyebrow': '— 01 — RESEARCH',
       'research.titleLine1': 'Featured',
       'research.titleLine2': 'research.',
       'research.ribbon': 'THESIS 2026',
@@ -53,7 +53,7 @@
       'research.metric4': 'LOGISTIC REGRESSION',
       'research.metricsNote':
         'Class-weighted optimization on heavily imbalanced enterprise network traffic.',
-      'projects.eyebrow': '— § 02 — PROJECTS',
+      'projects.eyebrow': '— 02 — PROJECTS',
       'projects.titleLine1': 'Selected',
       'projects.titleLine2': 'projects.',
       'projects.repoLabel': 'GITHUB REPOSITORY',
@@ -72,7 +72,7 @@
       'projects.p3Desc':
         'Statistical inference pipeline applying normality audits, Mann-Whitney U and Kruskal-Wallis non-parametric tests, Spearman rank correlation, and OLS multiple regression (R² = 0.829) with VIF diagnostics.',
       'projects.p3Tag1': 'NON-PARAMETRIC TESTS',
-      'journey.eyebrow': '— § 03 — JOURNEY',
+      'journey.eyebrow': '— 03 — JOURNEY',
       'journey.titleLine1': 'A line of',
       'journey.titleLine2': 'deliberate moves.',
       'journey.legendActive': 'ACTIVE / ONGOING',
@@ -93,14 +93,14 @@
       'journey.m3Org': 'Cybersecurity, Endpoint Security & Networking',
       'journey.m3Desc':
         'Network defense, endpoint protection, threat mitigation, and TCP/IP fundamentals.',
-      'about.eyebrow': '— § 04 — ABOUT',
+      'about.eyebrow': '— 04 — ABOUT',
       'about.titleLine1': 'Statistical rigor,',
       'about.titleLine2': 'practical defense.',
       'about.kicker': 'BACKGROUND & FOCUS',
       'about.heading': 'Bridging Statistical Rigor & Practical Security',
       'about.bio':
         'Fourth-year Statistics & Computer Science undergraduate focused on data-driven cybersecurity. Bridging statistical inference and machine learning with practical threat detection, vulnerability assessment, and network defense.',
-      'skills.eyebrow': '— § 05 — SKILLS',
+      'skills.eyebrow': '— 05 — SKILLS',
       'skills.titleLine1': 'Technical',
       'skills.titleLine2': 'architecture.',
       'skills.cat1': 'Security & Network Analysis',
@@ -110,7 +110,7 @@
       'skills.s1Anomaly': 'Anomaly Detection',
       'skills.s1Phishing': 'Lexical Phishing Analysis',
       'skills.s2Hypo': 'Hypothesis Testing',
-      'contact.eyebrow': '— § 06 — CONTACT',
+      'contact.eyebrow': '— 06 — CONTACT',
       'contact.titleLine1': 'Open for',
       'contact.titleLine2': 'collaboration.',
       'contact.kicker': 'CONNECT & INQUIRIES',
@@ -160,7 +160,7 @@
       'focus.thesisShort': 'Ağ Anomali Tespiti',
       'focus.thesisFull': 'İstatistiksel Ağ Anomali Tespiti (CIC-IDS2017)',
       'focus.datasetLabel': 'VERİ SETİ',
-      'research.eyebrow': '— § 01 — ARAŞTIRMA',
+      'research.eyebrow': '— 01 — ARAŞTIRMA',
       'research.titleLine1': 'Öne çıkan',
       'research.titleLine2': 'araştırma.',
       'research.ribbon': 'TEZ 2026',
@@ -177,7 +177,7 @@
       'research.metric4': 'LOJİSTİK REGRESYON',
       'research.metricsNote':
         'Yüksek dengesiz kurumsal ağ trafiğinde sınıf ağırlıklı optimizasyon.',
-      'projects.eyebrow': '— § 02 — PROJELER',
+      'projects.eyebrow': '— 02 — PROJELER',
       'projects.titleLine1': 'Seçili',
       'projects.titleLine2': 'projeler.',
       'projects.repoLabel': 'GITHUB DEPOSU',
@@ -196,7 +196,7 @@
       'projects.p3Desc':
         'Normallik denetimleri, Mann-Whitney U ve Kruskal-Wallis parametrik olmayan testler, Spearman sıra korelasyonu ve VIF tanılarıyla çoklu OLS regresyonu (R² = 0.829) uygulayan istatistiksel çıkarım hattı.',
       'projects.p3Tag1': 'NON-PARAMETRİK TESTLER',
-      'journey.eyebrow': '— § 03 — YOLCULUK',
+      'journey.eyebrow': '— 03 — YOLCULUK',
       'journey.titleLine1': 'Bilinçli adımlarla',
       'journey.titleLine2': 'bir yolculuk.',
       'journey.legendActive': 'AKTİF / DEVAM EDİYOR',
@@ -217,14 +217,14 @@
       'journey.m3Org': 'Siber Güvenlik, Uç Nokta Güvenliği ve Ağ',
       'journey.m3Desc':
         'Ağ savunması, uç nokta koruması, tehdit azaltma ve TCP/IP temelleri.',
-      'about.eyebrow': '— § 04 — HAKKIMDA',
+      'about.eyebrow': '— 04 — HAKKIMDA',
       'about.titleLine1': 'İstatistiksel titizlik,',
       'about.titleLine2': 'pratik savunma.',
       'about.kicker': 'GEÇMİŞ VE ODAK',
       'about.heading': 'İstatistiksel Titizlik ile Pratik Güvenliği Birleştirmek',
       'about.bio':
         'Veri odaklı siber güvenliğe odaklanan dördüncü sınıf İstatistik ve Bilgisayar Bilimleri lisans öğrencisi. İstatistiksel çıkarım ve makine öğrenimini pratik tehdit tespiti, güvenlik açığı değerlendirmesi ve ağ savunmasıyla birleştiriyorum.',
-      'skills.eyebrow': '— § 05 — YETENEKLER',
+      'skills.eyebrow': '— 05 — YETENEKLER',
       'skills.titleLine1': 'Teknik',
       'skills.titleLine2': 'mimari.',
       'skills.cat1': 'Güvenlik ve Ağ Analizi',
@@ -234,7 +234,7 @@
       'skills.s1Anomaly': 'Anomali Tespiti',
       'skills.s1Phishing': 'Sözcüksel Phishing Analizi',
       'skills.s2Hypo': 'Hipotez Testleri',
-      'contact.eyebrow': '— § 06 — İLETİŞİM',
+      'contact.eyebrow': '— 06 — İLETİŞİM',
       'contact.titleLine1': 'İş birliğine',
       'contact.titleLine2': 'açık.',
       'contact.kicker': 'BAĞLANTI VE İLETİŞİM',
@@ -393,7 +393,7 @@
 
         for (let i = 0; i < total; i += 1) {
           const ch = chars[i];
-          if (i < lockedCount || /\s|[—–·|§.,:]/.test(ch)) {
+          if (i < lockedCount || /\s|[—–·|.,:]/.test(ch)) {
             output += ch;
           } else {
             const randIdx = Math.floor(Math.random() * SCRAMBLE_CHARS.length);
@@ -1093,7 +1093,7 @@
       eyebrows.forEach((eyebrow) => eyebrowObserver.observe(eyebrow));
     }
 
-    // Start live rotating Crimson Red hero keyword cycler (3s interval)
+    // Start live rotating Refined Teal hero keyword cycler (3s interval)
     syncHeroRotatorLanguage(currentLang);
 
     // Pause all continuous animations when browser tab is hidden
