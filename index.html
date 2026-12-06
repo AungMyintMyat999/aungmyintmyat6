@@ -268,13 +268,14 @@
               <span class="mono-kicker" data-i18n="research.kicker">UNDERGRADUATE THESIS &middot; 2026</span>
               <h3 class="thesis-title" data-i18n="research.thesisTitle">Statistical Network Anomaly Detection</h3>
               <p class="thesis-description" data-i18n="research.thesisDesc">
-                End-to-end intrusion detection pipeline on the CIC-IDS2017 enterprise network traffic dataset. Applied Z-score standardization, Principal Component Analysis (PCA), and class-weighted Logistic Regression to detect rare cyberattacks in heavily imbalanced traffic&mdash;boosting anomaly recall from 0% to 49% alongside an interactive telemetry workbench.
+                End-to-end statistical and machine learning intrusion detection pipeline benchmarked across 494,021 network traffic flows (KDDCup99). Combined Z-score standardization, Principal Component Analysis (19 components retaining 95% variance), VIF collinearity diagnostics, and 5-fold cross-validation PCA ablation&mdash;evaluating Balanced Logistic Regression (98.97% accuracy, 99.35% F1, 0.9966 ROC-AUC) and Balanced Random Forest (99.94% accuracy, 99.95% anomaly recall, 99.96% F1, 0.9999 ROC-AUC) on 98,805 unseen test flows alongside the interactive AegisStat telemetry workbench.
               </p>
 
               <ul class="tag-row stagger-tags" aria-label="Technologies used">
-                <li class="sharp-tag">PYTHON</li>
-                <li class="sharp-tag">SCIKIT-LEARN</li>
-                <li class="sharp-tag" data-i18n="research.tagWorkbench">TELEMETRY WORKBENCH</li>
+                <li class="sharp-tag" data-i18n="research.tag1">PYTHON</li>
+                <li class="sharp-tag" data-i18n="research.tag2">SCIKIT-LEARN</li>
+                <li class="sharp-tag" data-i18n="research.tag3">PCA + 5-FOLD CV</li>
+                <li class="sharp-tag" data-i18n="research.tag4">AEGISSTAT WORKBENCH</li>
               </ul>
 
               <div class="plate-action">
@@ -295,23 +296,23 @@
               <ul class="metric-tag-stack stagger-tags">
                 <li class="metric-tag-box metric-tag-highlight">
                   <span class="metric-box-index">01</span>
-                  <span class="metric-box-text" data-i18n="research.metric1">CIC-IDS2017</span>
+                  <span class="metric-box-text" data-i18n="research.metric1">494,021 FLOWS (KDDCUP99)</span>
                 </li>
                 <li class="metric-tag-box metric-tag-highlight">
                   <span class="metric-box-index">02</span>
-                  <span class="metric-box-text" data-i18n="research.metric2">0% &rarr; 49% RECALL</span>
+                  <span class="metric-box-text" data-i18n="research.metric2">99.95% ANOMALY RECALL</span>
                 </li>
                 <li class="metric-tag-box">
                   <span class="metric-box-index">03</span>
-                  <span class="metric-box-text" data-i18n="research.metric3">Z-SCORE + PCA</span>
+                  <span class="metric-box-text" data-i18n="research.metric3">19 PCA COMPONENTS (95% VAR)</span>
                 </li>
                 <li class="metric-tag-box">
                   <span class="metric-box-index">04</span>
-                  <span class="metric-box-text" data-i18n="research.metric4">LOGISTIC REGRESSION</span>
+                  <span class="metric-box-text" data-i18n="research.metric4">RANDOM FOREST &middot; 0.9999 AUC</span>
                 </li>
               </ul>
               <p class="rail-note" data-i18n="research.metricsNote">
-                Class-weighted optimization on heavily imbalanced enterprise network traffic.
+                Evaluated on 98,805 unseen test flows (Balanced Random Forest: 99.94% accuracy, 99.96% F1) alongside 5-fold CV PCA ablation diagnostics.
               </p>
             </aside>
           </div>
